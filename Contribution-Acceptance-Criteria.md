@@ -182,6 +182,6 @@ Try to ensure that properties files are scoped by starting each property key wit
 * All unit tests should pass against contributed code
 * All contributed code should be submitted with an associated test. New modules will require a new test suite and changes to existing modules will require an update to the existing tests.
 * New tests should provide at least 80% statement coverage (use the "vm-coverage-report" Grunt task to get a coverage score)
-* Unit tests should follow approved best practices (TODO: Add link to another page when created)
+* Unit tests should follow approved [best practices](https://github.com/Alfresco/Aikau/wiki/Unit-Testing).
 
 
