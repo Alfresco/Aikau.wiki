@@ -26,11 +26,11 @@ All JavaScript source files should have the Alfresco copyright header with the y
 ```
 
 ### JSDoc
-All JavaScript source files should include the correct JSDoc
+All JavaScript source files should include the correct [JSDoc](http://usejsdoc.org/)
 
 ####
 Module should include:
-* description with example of usage
+* description with example usage in @example tag
 * appropriate @extends and @mixes tags
 * appropriate @author tags
 
