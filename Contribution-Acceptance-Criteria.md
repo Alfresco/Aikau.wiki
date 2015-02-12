@@ -4,7 +4,7 @@
 
 ### Copyright header
 All JavaScript source files should have the Alfresco copyright header with the year of the last edit, e.g:
-```
+```JAVASCRIPT
 /**
  * Copyright (C) 2005-2015 Alfresco Software Limited.
  *
@@ -34,7 +34,7 @@ Module should include:
 * appropriate @extends and @mixes tags
 * appropriate @author tags
 
-```
+```JAVASCRIPT
 /**
  * <p>This should be used to stack widgets in a column. Each widget will be allocated 100% of the available width and
  * will consume as much vertical height as required. It is possible to space widgets by setting the 
@@ -68,7 +68,7 @@ Module should include:
 * Each function should include appropriate @param and @returns tags
 
 Attribute example:
-```
+```JAVASCRIPT
 /**
  * This is the size of margin (in pixels) that will appear to the right of every widget added. 
  *
@@ -79,7 +79,7 @@ Attribute example:
 ```
 
 Function example:
-```
+```JAVASCRIPT
 /**
  * This function is based on the version that can be found in alfresco.js. It searches through all of
  * the available scopes for the widget and for all of the widgets inherited from.
@@ -105,7 +105,7 @@ Specific functions in modules should also be linked, e.g:
 ### Functions
 * Functions should be kept small. 
 * Functions should have a specific name including the module path and attribute to facilitate filtering via the LoggingService. A single underscore should delimit tokens in the path, a double underscore should delimit the attribute name mapped to the function, e.g:
-```
+```JAVASCRIPT
 allWidgetsProcessed: function alfresco_layout_VerticalWidgets__allWidgetsProcessed(widgets) {
 ```
 
@@ -117,13 +117,14 @@ Try to avoid the use of closures where there may be an argument that the code in
 
 ### Logging
 Do not use console.log directly. Instead call this.alfLog (available when you mix-in the alfresco/core/Core module). You can pass a standard log level as the first argument, e.g:
-```
+```JAVASCRIPT
 this.alfLog("warn", "A widget was clicked but did not provide any information on how to handle the event", this);
 ```
 
 ### CSS and i18n dependencies
 Ensure that any CSS and i18n dependencies are referenced using the "cssRequirements" and "i18nRequirements" attributes (remember to only include CSS selectors and messages directly related to the widget or service in the referenced files), e.g:
-```
+
+```JAVASCRIPT
 /**
  * An array of the CSS files to use with this widget.
  *
@@ -147,14 +148,14 @@ i18nRequirements: [{i18nFile: "./i18n/AlfButton.properties"}],
 Only include CSS selectors relevant to the associated widget or service. The root DOM element in the widget template should include a class that maps directly to the widget and all CSS selectors should be scoped to this class, e.g.
 
 ##### Template
-```
+```HTML
 <div class="alfresco-layout-ClassicWindow">
    <div class="titlebar" data-dojo-attach-point="titleBarNode">${title}</div>
    <div class="content" data-dojo-attach-point="contentNode"></div>
 </div>
 ```
 ##### CSS file
-```
+```CSS
 .alfresco-layout-ClassicWindow > div.content {
    margin: 10px 0;
    padding: 10px;
@@ -163,7 +164,7 @@ Only include CSS selectors relevant to the associated widget or service. The roo
 
 ### LESS
 Always use the common LESS variable in CSS for common styling (e.g. fonts, sizes, borders, colours, etc), e.g:
-```
+```CSS
 .alfresco-documentlibrary-AlfBreadcrumbTrail {
    margin-bottom: @standard-line-height;
    margin-top: @standard-line-height;
