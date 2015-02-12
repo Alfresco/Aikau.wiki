@@ -26,6 +26,99 @@ grunt test
 ## Writing Tests
 
 ### Basics
-Test suites are located in the [aikau/src/test/resources/alfresco/creation] Each test suite requires a new test page WebScript and 
+Test files are located in the [aikau/src/test/resources/alfresco/creation folder](https://github.com/Alfresco/Aikau/tree/master/aikau/src/test/resources "Link to root of test suites in GitHub") and the test files are organized into a directory structure that matches the source structure (e.g the test tests for the "alfresco/menus" widgets are located in the "alfresco/menus" directory within the test file location.
 
+Each test file will contain one or more test suite and every test file should be referenced in the [suites.js](https://github.com/Alfresco/Aikau/blob/master/aikau/src/test/resources/config/Suites.js "Link to suites.js file in GitHub") file.
 
+Each test suite should load a specific test page that is represented by an individual WebScript.
+
+## Test Suite Structure
+A test suite should have the following basic structure:
+
+```JAVASCRIPT
+/**
+ * Copyright (C) 2005-2015 Alfresco Software Limited.
+ *
+ * This file is part of Alfresco
+ *
+ * Alfresco is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Alfresco is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with Alfresco. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+/**
+ * <test description>
+ * 
+ * @author <test author name>
+ */
+define(["intern!object",
+        "intern/chai!expect",
+        "intern/chai!assert",
+        "require",
+        "alfresco/TestCommon",
+        "intern/dojo/node!leadfoot/keys"],
+        function(registerSuite, expect, assert, require, TestCommon, keys) {
+   var browser;
+   registerSuite({
+      name: "<test suite name>",
+      setup: function() {
+         browser = this.remote;
+         return TestCommon.loadTestWebScript(this.remote, "/<test page url>", "<test suite name>")
+            .end();
+      },
+      beforeEach: function() {
+         browser.end();
+      },
+      teardown: function() {
+         browser.end().alfPostCoverageResults(browser);
+      },
+      // TESTS START HERE...
+      "<test name>": function() {
+         // TEST GOES HERE
+      }
+      // MORE TESTS...
+   });
+});
+```
+
+## Test Structure
+Each test should have a meaningful name (e.g. "Test that X happens when we do Y") and should ideally only have a single assertion. Try to avoid sleeps if possible as this is often an indication that your test is badly written.
+
+All the tests will be promise based and you will need to use the [Leadfoot](http://theintern.github.io/leadfoot/index.html "Link to Leadfoot home page") WebDriver commands. The tests will be functional in style and guidance on writing functional Intern tests can be found [here](https://github.com/theintern/intern/wiki/Writing-Tests-with-Intern "Link to Intern documentation").
+
+## Test Page WebScripts
+The controller of the WebScript for a test page should have the following structure:
+
+```JAVASCRIPT
+model.jsonModel = {
+   services: [
+      // ADD REQUIRED SERVICES HERE
+   ],
+   widgets:[
+      // ADD WIDGETS TO BE TESTED HERE...
+      {
+         name: "alfresco/logging/SubscriptionLog"
+      },
+      {
+         name: "aikauTesting/TestCoverageResults"
+      }
+   ]
+};
+```
+
+It is essential that both the ["alfresco/logging/SubscriptionLog"](https://github.com/Alfresco/Aikau/blob/master/aikau/src/main/resources/alfresco/logging/SubscriptionLog.js "Link to SubscriptionLog in GitHub") and ["aikauTesting/TestCoverageResults"](https://github.com/Alfresco/Aikau/blob/develop/aikau/src/test/resources/testApp/js/aikau/testing/TestCoverageResults.js "Link to TestCoverageResults in GitHub") widgets be included on the test page.
+
+## What to test
+Ideally we're looking to achieve 80% or more statement coverage. A widget or service should be an atomic unit that is driven by publications and outputs publications and should be testable as such. Publications can easily be generated through the use of the "alfresco/buttons/AlfButton" widget and publication output can be captured by the ["alfresco/logging/SubscriptionLog"](https://github.com/Alfresco/Aikau/blob/master/aikau/src/main/resources/alfresco/logging/SubscriptionLog.js "Link to SubscriptionLog in GitHub") widget.
+
+## TestCommon.js
+A helper module called ["alfresco/TestCommon"](https://github.com/Alfresco/Aikau/blob/develop/aikau/src/test/resources/alfresco/TestCommon.js "Link to TestCommon.js in GitHub") has been provided to assist with writing tests. In particular this provides helper functions for determining that the expected publications have been made and that those publications contain the expected payload data.
