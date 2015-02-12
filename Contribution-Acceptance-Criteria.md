@@ -102,6 +102,31 @@ Specific functions in modules should also be linked, e.g:
 [widgetMarginBottom]{@link module:alfresco/layout/VerticalWidgets#widgetMarginBottom}
 ```
 
+#### Publication and Subscription Topics
+* New topics should be defined with an @event tag
+* Functions that listen to topics (with alfSubscribe) should include an @listens tag
+* Functions that publish a topic (with alfPublish) should include an @fires tag
+
+New topic example:
+```JAVASCRIPT
+/**
+ * This topic is used to request that the browser displays a new page.
+ *
+ * @instance
+ * @event navigateToPageTopic
+ * @type {string}
+ * @default "ALF_NAVIGATE_TO_PAGE"
+ */
+navigateToPageTopic: "ALF_NAVIGATE_TO_PAGE",
+```
+
+Topic subscription and publishing example:
+```JAVASCRIPT
+* @listens getPreferenceTopic
+* @fires navigateToPageTopic
+```
+
+
 ### Functions
 * Functions should be kept small. 
 * Functions should have a specific name including the module path and attribute to facilitate filtering via the LoggingService. A single underscore should delimit tokens in the path, a double underscore should delimit the attribute name mapped to the function, e.g:
