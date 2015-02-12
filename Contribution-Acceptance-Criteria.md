@@ -41,8 +41,8 @@ Module should include:
  * [widgetMarginTop]{@link module:alfresco/layout/VerticalWidgets#widgetMarginTop} and
  * [widgetMarginBottom]{@link module:alfresco/layout/VerticalWidgets#widgetMarginBottom} attributes (but you should bear
  * in mind that if using both attributes then the gap between 2 widgets will be the <b>combination</b> of both values).</p>
- * <p>Example configuration:</p>
- * <p><pre>{
+ * @example <caption>Example configuration:</caption>
+ * {
  *    "name": "alfresco/layout/VerticalWidgets",
  *    "config": {
  *       "widgetMarginTop": 10,
@@ -56,7 +56,7 @@ Module should include:
  *          }
  *       ]
  *    }
- * }</pre></p>
+ * }
  * @module alfresco/layout/VerticalWidgets
  * @extends module:alfresco/core/ProcessWidgets
  * @author Dave Draper
