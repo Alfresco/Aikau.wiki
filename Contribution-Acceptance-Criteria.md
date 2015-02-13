@@ -30,6 +30,7 @@ All JavaScript source files should include the correct [JSDoc](http://usejsdoc.o
 
 ####
 Module should include:
+* the path of the module as the @module tag
 * description with example usage in @example tag
 * appropriate @extends and @mixes tags
 * appropriate @author tags
