@@ -23,6 +23,13 @@ grunt test_local
 grunt test
 ```
 
+To generate code coverage results run:
+
+```
+grunt vm-coverage-report
+```
+...ensuring that you have Firefox enabled as a test browser in the [aikau/src/test/resources/intern.js](https://github.com/Alfresco/Aikau/blob/master/aikau/src/test/resources/intern.js) configuration file (NOTE: There is currently an issue that prevents Chrome from being used to post coverage results)
+
 ## Writing Tests
 
 ### Basics
@@ -61,12 +68,11 @@ A test suite should have the following basic structure:
  * @author <test author name>
  */
 define(["intern!object",
-        "intern/chai!expect",
         "intern/chai!assert",
         "require",
         "alfresco/TestCommon",
         "intern/dojo/node!leadfoot/keys"],
-        function(registerSuite, expect, assert, require, TestCommon, keys) {
+        function(registerSuite, assert, require, TestCommon, keys) {
    var browser;
    registerSuite({
       name: "<test suite name>",
