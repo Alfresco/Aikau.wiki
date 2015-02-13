@@ -1,4 +1,4 @@
-# Contribution Acceptance Criteria [DRAFT v0.1]
+# Contribution Acceptance Criteria
 
 ## JavaScript files
 
