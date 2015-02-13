@@ -1,5 +1,3 @@
-# Unit Testing
-
 ## Background Information
 Aikau uses the [Intern](http://theintern.io/ "Link to Intern home page") for unit testing. Aikau provides the capability for testing locally or against a Vagrant VM on Firefox and Chrome (although in the future we hope to use [SauceLabs](https://saucelabs.com/ "Link to SauceLabs home") page to test against a full complement of browsers). The [node-coverage](https://github.com/piuccio/node-coverage "Link to node-coverage GitHub page") for collecting test coverage data.
 
