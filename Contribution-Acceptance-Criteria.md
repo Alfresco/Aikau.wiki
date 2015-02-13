@@ -1,5 +1,3 @@
-# Contribution Acceptance Criteria
-
 ## JavaScript files
 
 ### Copyright header
