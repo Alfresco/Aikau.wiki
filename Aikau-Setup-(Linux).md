@@ -1,4 +1,4 @@
-#Linux (Mint 17.1 Cinnamon, Ubuntu-based)
+##Linux (Mint 17.1 Cinnamon, Ubuntu-based)
 
 ###Initial setup
 After performing these instructions you will be able to run the automated tests locally:
