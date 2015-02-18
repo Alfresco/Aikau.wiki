@@ -1,9 +1,9 @@
-###Operating System
+### Operating System
 These instructions have been run successfully on the following operating systems:
 
 * Linux Mint 17.1 Cinnamon (Ubuntu-based)
 
-###Initial setup
+### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
 
 * Install Chrome, Git, Node.js, NPM, Maven
@@ -30,7 +30,7 @@ After performing these instructions you will be able to run the automated tests 
   * `npm install`
   * `mvn clean install jetty:run`
   
-###Running the tests
+### Running the tests
 
 * Open a new terminal window
 * Edit the `src/test/resources/config/Suites.js` class:
@@ -42,7 +42,7 @@ After performing these instructions you will be able to run the automated tests 
   * `grunt test_local` _(Performs the tests)_
 * _NOTE: You will only need to run the test command twice on the very first time you run it_
 
-###Running the tests on a vagrant VM
+### Running the tests on a vagrant VM
 
 * Open a new terminal window if necessary
 * Install vagrant and virtualbox
@@ -53,7 +53,7 @@ After performing these instructions you will be able to run the automated tests 
   * `grunt vcreate`
   * `grunt test`
 
-###Caveats and recommendations
+### Caveats and recommendations
 
 * The following pages may be helpful in resolving problems during the above instructions:
   * ["The guest machine entered an invalid state..." (Vagrant on Github)](https://github.com/mitchellh/vagrant/issues/2157)
