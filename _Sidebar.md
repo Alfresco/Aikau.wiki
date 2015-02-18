@@ -1,1 +1,1 @@
-* [Aikau Setup (Linux)]
+* [Aikau Setup (Linux)](Aikau Setup (Linux))
