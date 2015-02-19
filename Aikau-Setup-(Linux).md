@@ -6,9 +6,14 @@ These instructions have been run successfully on the following operating systems
 ### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
 
-* Install Chrome, Git, Node.js, NPM, Maven
+* Install NVM ([full instructions here](https://github.com/creationix/nvm))
+  * `wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.23.3/install.sh | PROFILE=~/.bash_profile bash`
+  * Close and reopen your terminal window
+* Install Node
+  * `nvm install 0.12`
+* Install Chrome, Git, Maven
   * `sudo apt-get update`
-  * `sudo apt-get install -y google-chrome-stable git nodejs npm maven`
+  * `sudo apt-get install -y google-chrome-stable git maven`
 * If Node.js executable is not “node” then will need to symlink for other dependencies to work
   * `sudo ln -s /usr/bin/nodejs /usr/bin/node`
 * Install grunt and selenium server
