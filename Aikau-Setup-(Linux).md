@@ -19,11 +19,11 @@ After performing these instructions you will be able to run the automated tests 
 * Install Node
   * `nvm install 0.12`
 * Install grunt and selenium server
-  * `sudo npm install -g grunt-cli`
-  * `sudo npm install -g selenium-standalone`
+  * `npm install -g grunt-cli`
+  * `npm install -g selenium-standalone`
 * Initialise and startup selenium 
-  * `sudo selenium-standalone install`
-  * `sudo selenium-standalone start`
+  * `selenium-standalone install`
+  * `selenium-standalone start`
 * Open a new terminal window
 * Create a working directory and go to it (choose your own directory as appropriate)
   * `mkdir -p ~/develop/git`
