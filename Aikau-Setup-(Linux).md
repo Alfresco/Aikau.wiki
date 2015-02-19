@@ -18,8 +18,6 @@ After performing these instructions you will be able to run the automated tests 
 * Close and reopen your terminal window
 * Install Node
   * `nvm install 0.12`
-* If Node.js executable is not “node” then will need to symlink for other dependencies to work
-  * `sudo ln -s /usr/bin/nodejs /usr/bin/node`
 * Install grunt and selenium server
   * `sudo npm install -g grunt-cli`
   * `sudo npm install -g selenium-standalone`
