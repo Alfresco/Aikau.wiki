@@ -14,10 +14,10 @@ After performing these instructions you will be able to run the automated tests 
   * `cd ~/.nvm`
   * ``git checkout `git describe --abbrev=0 --tags```
 * Add the NVM startup script to your profile (adjust profile shell-file as appropriate)
-  * `echo "source ~/.nvm/nvm.sh" >> ~/.bashrc`
+  * `echo "source ~/.nvm/nvm.sh && nvm alias default stable" >> ~/.bashrc`
 * Close and reopen your terminal window
-* Install Node
-  * `nvm install 0.12`
+* Install the latest stable node version
+  * `nvm install stable`
 * Install grunt and selenium server
   * `npm install -g grunt-cli`
   * `npm install -g selenium-standalone`
