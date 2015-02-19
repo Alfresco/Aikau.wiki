@@ -57,3 +57,4 @@ After performing these instructions you will be able to run the automated tests 
 
 * The following pages may be helpful in resolving problems during the above instructions:
   * ["The guest machine entered an invalid state..." (Vagrant on Github)](https://github.com/mitchellh/vagrant/issues/2157)
+  * ["Unable to locate package google-chrome-stable" (Stackoverflow)](http://stackoverflow.com/questions/27423684/unable-to-locate-package-google-chrome-stable-ubuntu12-on-openstack)
