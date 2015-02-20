@@ -7,9 +7,10 @@ These instructions have been run successfully on the following operating systems
 After performing these instructions you will be able to run the automated tests locally:
 
 * Install [Chrome](https://www.google.com/intl/en/chrome/browser/desktop/index.html)
-* Download a git client (e.g. [SourceTree](http://www.sourcetreeapp.com)) (or just git which should give you cygwin included in gitbash)
+* Download a git client (e.g. [SourceTree](http://www.sourcetreeapp.com)) (or just [Git for Windows](http://git-scm.com/download/win))
 * Install [Node.js](http://nodejs.org/download)
-* Install [Cygwin](http://cygwin.com/install.html) (make sure you include the `openssh` package when installing)
+* Install [Cygwin](http://cygwin.com/install.html) if necessary (make sure you include the `openssh` package when installing)
+  * You will not need this if you downloaded Git for Windows, as you can use Git Bash instead
   * Other linux emulators may also work, but the vagrant testing will not succeed if only using the command prompt
 * Install [Java SDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 * Set `JAVA_HOME` environment variable (e.g. `C:\Program Files\Java\jdk1.8.0_31`)
@@ -17,14 +18,14 @@ After performing these instructions you will be able to run the automated tests 
 * Set `MVN_HOME` environment variable (e.g. `C:\Maven\apache-maven-3.2.5`)
 * Append Java and Maven to your PATH
   * `%JAVA_HOME%\bin;%MVN_HOME%\bin;`
-* Open a cygwin window
+* Open new linux terminal
 * Install grunt
   * `npm install -g grunt-cli`
 * Install and start selenium
   * `npm install -g selenium-standalone`
   * `selenium-standalone install`
   * `selenium-standalone start`
-* Open a new cygwin window
+* Open new linux terminal
 * Create working directory (e.g. `/devel` in Cygwin, which is actually `C:\cygwin64\devel`) and go to it
   * `mkdir /devel && cd /devel`
 * Clone Alfresco/aikau and checkout the `develop` branch
@@ -39,7 +40,7 @@ After performing these instructions you will be able to run the automated tests 
 
 ### Running the tests
 
-* Open a new cygwin window
+* Open new linux terminal
 * Edit the `src/test/resources/config/Suites.js` class:
   * Change the name of the variable `xbaseFunctionalSuites` to `baseFunctionalSuites` and vice versa (i.e. move the “x”)
   * _NOTE: Doing this will limit the number of tests run, so that you can test the setup without waiting for all of the tests to execute_
@@ -52,7 +53,7 @@ After performing these instructions you will be able to run the automated tests 
 
 * Install  [Vagrant](https://www.vagrantup.com/downloads.html), including restarting your machine if necessary
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) or any other [VM software supported by vagrant](http://docs.vagrantup.com/v2/providers/)
-* Open a new cygwin window
+* Open new linux terminal
 * Go to your aikau directory and create a vagrant server and try to run some tests on it
   * `cd /devel/Aikau/aikau`
   * `grunt vcreate`
