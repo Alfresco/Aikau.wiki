@@ -1,11 +1,11 @@
 ## Background Information
-Aikau uses the [Intern](http://theintern.io/ "Link to Intern home page") for unit testing. Aikau provides the capability for testing locally or against a Vagrant VM on Firefox and Chrome (although in the future we hope to use a testing service such as [BrowserStack](http://www.browserstack.com/ "Link to BrowserStack") or [SauceLabs](https://saucelabs.com/ "Link to SauceLabs home") page to test against a full complement of browsers). We use [node-coverage](https://github.com/piuccio/node-coverage "Link to node-coverage GitHub page") for collecting test coverage data.
+Aikau uses [Intern](http://theintern.io/ "Link to Intern home page") for unit testing. Aikau provides the capability for testing locally or against a Vagrant VM on Firefox and Chrome (although in the future we hope to use a testing service such as [BrowserStack](http://www.browserstack.com/ "Link to BrowserStack") or [SauceLabs](https://saucelabs.com/ "Link to SauceLabs home") page to test against a full complement of browsers). We use [node-coverage](https://github.com/piuccio/node-coverage "Link to node-coverage GitHub page") for collecting test coverage data.
 
 ### Set-up
-You run the full suite of tests against the Vagrant VM before submitting any pull requests to ensure that your suggested changes have not introduced any new bugs into existing code. You can create the Vagrant VM by running:
+You should run all the unit test suites against the Vagrant VM before submitting any pull requests to ensure that your suggested changes have not introduced any new bugs into existing code. You can create the Vagrant VM by running:
 
 ```
-grunt vcreate
+grunt vcreate --force
 ```
 
 ### Running Tests
@@ -26,7 +26,6 @@ To generate code coverage results run:
 ```
 grunt vm-coverage-report
 ```
-...ensuring that you have Firefox enabled as a test browser in the [aikau/src/test/resources/intern.js](https://github.com/Alfresco/Aikau/blob/master/aikau/src/test/resources/intern.js) configuration file (NOTE: There is currently an issue that prevents Chrome from being used to post coverage results)
 
 ## Writing Tests
 
