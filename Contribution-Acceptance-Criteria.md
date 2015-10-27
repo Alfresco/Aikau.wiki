@@ -32,6 +32,7 @@ Module should include:
 * description with example usage in @example tag
 * appropriate @extends and @mixes tags
 * appropriate @author tags
+* a @since tag if the module is new for the new scheduled release
 
 ```JAVASCRIPT
 /**
@@ -59,12 +60,14 @@ Module should include:
  * @module alfresco/layout/VerticalWidgets
  * @extends module:alfresco/core/ProcessWidgets
  * @author Dave Draper
+ * @since 1.0.41
  */
 ```
 #### Functions and attributes
 * Every function and attribute should include the @instance tag
-* Each attribute should include @type and @default tags
+* Each attribute should include @type and @default tags (note that @default does not require a value for strings, booleans or null)
 * Each function should include appropriate @param and @returns tags
+* If the attribute or function is new it should have a @since tag for the next scheduled release
 
 Attribute example:
 ```JAVASCRIPT
@@ -73,7 +76,8 @@ Attribute example:
  *
  * @instance
  * @type {number}
- * @default null
+ * @default
+ * @since 1.0.41
  */
 ```
 
@@ -86,6 +90,7 @@ Function example:
  * @instance
  * @param {string} p_messageId The id of the message to be displayed.
  * @returns {string} A localized form of the supplied message
+ * @since 1.0.41
  */
 ```
 
@@ -105,6 +110,7 @@ Specific functions in modules should also be linked, e.g:
 * New topics should be defined with an @event tag
 * Functions that listen to topics (with alfSubscribe) should include an @listens tag
 * Functions that publish a topic (with alfPublish) should include an @fires tag
+* Topic String constants should be added to the alfresco/core/topics module with @event and relevant @property tags
 
 New topic example:
 ```JAVASCRIPT
@@ -121,8 +127,8 @@ navigateToPageTopic: "ALF_NAVIGATE_TO_PAGE",
 
 Topic subscription and publishing example:
 ```JAVASCRIPT
-* @listens getPreferenceTopic
-* @fires navigateToPageTopic
+* @listens module:alfresco/core/topics#DOCUMENTLIST_TAG_CHANGED
+* @fires module:alfresco/core/topics#DISPLAY_NOTIFICATION
 ```
 
 
@@ -207,5 +213,4 @@ Try to ensure that properties files are scoped by starting each property key wit
 * All contributed code should be submitted with an associated test. New modules will require a new test suite and changes to existing modules will require an update to the existing tests.
 * New tests should provide at least 80% statement coverage (use the "vm-coverage-report" Grunt task to get a coverage score)
 * Unit tests should follow approved [best practices](https://github.com/Alfresco/Aikau/wiki/Unit-Testing).
-
 
