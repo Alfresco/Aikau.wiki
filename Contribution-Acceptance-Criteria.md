@@ -131,6 +131,8 @@ Topic subscription and publishing example:
 * @fires module:alfresco/core/topics#DISPLAY_NOTIFICATION
 ```
 
+### Attributes
+* Attributes should be added alphabetically at the top of the module before the functions. Currently not all of the modules adhere to this rule, but we are in the process of updating them all. It is not necessary to re-order existing attributes - just don't give us any extra work to do! :-)
 
 ### Functions
 * Functions should be kept small. 
