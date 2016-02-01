@@ -6,7 +6,7 @@ Aikau uses [Intern](http://theintern.io/ "Link to Intern home page") for functio
 Regardless of where the tests are run, you will need to have `grunt-cli` and `npm` installed globally. Then you will need to run `npm install` within `Aikau/aikau`. Once this has been done, and before running tests, you need to start the test server, which can be done by running `mvn clean install jetty:run`.
 
 ### Setting up Vagrant
-You can create the Vagrant VM by running (the force may be optional ... some people say they need it):
+You can create the Vagrant VM by running (the force may be optional ... some people say they need it) ...
 
 ```
 grunt vcreate --force
@@ -16,7 +16,19 @@ grunt vcreate --force
 If you have your own BrowserStack account and want to run tests against BrowserStack, then you will need to setup two environment variables (`BROWSERSTACK_ACCESS_KEY` and `BROWSERSTACK_USERNAME`) as per your credentials. Also, you will need to install the [local Browserstack tunnel](https://www.browserstack.com/local-testing#command-line) on your machine.
 
 ## Running Tests
-All tests are run through grunt, so you should run `grunt <target>` where target is one of `test`, `test_local` or `test_bs` for vagrant tests, local tests and Browserstack tests respectively. To generate code coverage results run `grunt vm-coverage-report`.
+All tests are run through grunt, so you should run ...
+
+```
+grunt test|test_local|test_bs
+```
+
+... where target is one of `test`, `test_local` or `test_bs` for vagrant tests, local tests and Browserstack tests respectively.
+
+To generate code coverage results run ...
+
+```
+grunt vm-coverage-report
+```
 
 ## Writing Tests
 ### Basics
