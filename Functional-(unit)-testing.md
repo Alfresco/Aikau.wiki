@@ -72,29 +72,32 @@ define(["intern!object",
         "alfresco/TestCommon",
         "intern/dojo/node!leadfoot/keys"],
         function(registerSuite, assert, require, TestCommon, keys) {
-   var browser;
-   registerSuite({
-      name: "<test suite name>",
-      setup: function() {
-         browser = this.remote;
-         return TestCommon.loadTestWebScript(this.remote, "/<test page url>", "<test suite name>")
-            .end();
-      },
-      beforeEach: function() {
-         browser.end();
-      },
-      
-      // TESTS START HERE...
-      "<test name>": function() {
-         // TEST GOES HERE
-      },
 
-      // MORE TESTS...
+   registerSuite(function() {
+      var browser;
+      return {
+         name: "<test suite name>",
+         setup: function() {
+            browser = this.remote;
+            return TestCommon.loadTestWebScript(this.remote, "/<test page url>", "<test suite name>")
+               .end();
+         },
+         beforeEach: function() {
+            browser.end();
+         },
+         
+         // TESTS START HERE...
+         "<test name>": function() {
+            // TEST GOES HERE
+         },
 
-      // FINALLY...
-      "Post Coverage Results": function() {
-         TestCommon.alfPostCoverageResults(this, browser);
-      }
+         // MORE TESTS...
+   
+         // FINALLY...
+         "Post Coverage Results": function() {
+            TestCommon.alfPostCoverageResults(this, browser);
+         }
+      };
    });
 });
 ```
