@@ -1,34 +1,24 @@
 ## Background Information
-Aikau uses [Intern](http://theintern.io/ "Link to Intern home page") for unit testing. Aikau provides the capability for testing locally or against a Vagrant VM on Firefox and Chrome (although in the future we hope to use a testing service such as [BrowserStack](http://www.browserstack.com/ "Link to BrowserStack") or [SauceLabs](https://saucelabs.com/ "Link to SauceLabs home") page to test against a full complement of browsers). We use [node-coverage](https://github.com/piuccio/node-coverage "Link to node-coverage GitHub page") for collecting test coverage data.
+Aikau uses [Intern](http://theintern.io/ "Link to Intern home page") for functional/unit testing of its components. Aikau provides the capability for testing locally; against a Vagrant VM on Firefox and Chrome; and against BrowserStack on multiple browsers. We use [node-coverage](https://github.com/piuccio/node-coverage "Link to node-coverage GitHub page") for collecting test coverage data.
 
-### Set-up
-You should run all the unit test suites against the Vagrant VM before submitting any pull requests to ensure that your suggested changes have not introduced any new bugs into existing code. You can create the Vagrant VM by running:
+## Preparing the environment for testing
+### For all testing
+Regardless of where the tests are run, you will need to have `grunt-cli` and `npm` installed globally. Then you will need to run `npm install` within `Aikau/aikau`. Once this has been done, and before running tests, you need to start the test server, which can be done by running `mvn clean install jetty:run`.
+
+### Setting up Vagrant
+You can create the Vagrant VM by running (the force may be optional ... some people say they need it):
 
 ```
 grunt vcreate --force
 ```
 
-### Running Tests
-You can run tests locally by running:
+### Setting up BrowserStack
+If you have your own BrowserStack account and want to run tests against BrowserStack, then you will need to setup two environment variables (`BROWSERSTACK_ACCESS_KEY` and `BROWSERSTACK_USERNAME`) as per your credentials. Also, you will need to install the [local Browserstack tunnel](https://www.browserstack.com/local-testing#command-line) on your machine.
 
-```
-grunt test_local
-```
-
-...or against the Vagrant VM by running:
-
-```
-grunt test
-```
-
-To generate code coverage results run:
-
-```
-grunt vm-coverage-report
-```
+## Running Tests
+All tests are run through grunt, so you should run `grunt <target>` where target is one of `test`, `test_local` or `test_bs` for vagrant tests, local tests and Browserstack tests respectively. To generate code coverage results run `grunt vm-coverage-report`.
 
 ## Writing Tests
-
 ### Basics
 Test files are located in the [aikau/src/test/resources/alfresco/creation folder](https://github.com/Alfresco/Aikau/tree/master/aikau/src/test/resources "Link to root of test suites in GitHub") and the test files are organized into a directory structure that matches the source structure (e.g the test tests for the "alfresco/menus" widgets are located in the "alfresco/menus" directory within the test file location.
 
