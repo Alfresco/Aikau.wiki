@@ -3,7 +3,7 @@ Aikau uses [Intern](http://theintern.io/) for functional/unit testing of its com
 
 ## Preparing the environment for testing
 ### For all testing
-You must have [Node.js](https://nodejs.org/) version 4.x or higher (we recommend using v5.x). Regardless of where the tests are run, you will need to have `grunt-cli` and `npm` installed globally. Then you will need to run `npm install` within `Aikau/aikau`. Once this has been done, and before running tests, you need to start the test server, which can be done by running `mvn clean install jetty:run`.
+You must have [Node.js](https://nodejs.org/) version 4.x or higher (we recommend using the latest version). Regardless of where the tests are run, you will need to have `grunt-cli` and `npm` installed globally. Then you will need to run `npm install` within `Aikau/aikau`. Once this has been done, and before running tests, you need to start the test server, which can be done by running `mvn clean install jetty:run`.
 
 ### Setting up Vagrant
 You can create the Vagrant VM by running: _(the force may be optional - some people say they need it)_
