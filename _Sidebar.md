@@ -7,3 +7,4 @@
   * [Acceptance Criteria](Contribution Acceptance Criteria)
   * [Functional/Unit Testing](Functional-(unit)-testing)
 * [Additional languages](Additional Language Pack Support)
+* [Education References](Education-References)
