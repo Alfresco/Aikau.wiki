@@ -6,9 +6,13 @@ These instructions have been run successfully on the following operating systems
 ### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
 
-* Install Chrome, Git, Maven
+* Install Chrome
+  * `wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb`
+  * `sudo gdebi google-chrome-stable_current_amd64.deb`
+  * Confirm installation when prompted
+* Install Git, Maven
   * `sudo apt-get update`
-  * `sudo apt-get install -y google-chrome-stable git maven`
+  * `sudo apt-get install -y git maven`
 * Install NVM ([full instructions here](https://github.com/creationix/nvm))
   * `git clone https://github.com/creationix/nvm.git ~/.nvm`
   * `cd ~/.nvm`
