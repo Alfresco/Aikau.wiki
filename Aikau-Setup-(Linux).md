@@ -42,7 +42,7 @@ After performing these instructions you will be able to run the automated tests 
 
 * Open a new terminal window
 * Edit the `src/test/resources/config/Suites.js` class:
-  * Change the name of the variable `xbaseFunctionalSuites` to `baseFunctionalSuites` and vice versa (i.e. move the “x”)
+  * Uncomment the line changing `runAllTests` to `false`
   * _NOTE: Doing this will limit the number of tests run, so that you can test the setup without waiting for all of the tests to execute_
 * Go to your aikau directory and try to run the local tests
   * `cd ~/develop/git/Aikau/aikau`
