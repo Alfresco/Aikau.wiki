@@ -6,6 +6,10 @@ These instructions have been run successfully on the following operating systems
 ### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
 
+* Install Java
+  * `sudo apt-get install -y openjdk-8-jdk`
+  * `echo "export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64" >> ~/.bashrc`
+  * `echo "export PATH=$JAVA_HOME/bin:$PATH" >> ~/.bashrc`
 * Install Chrome
   * `wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb`
   * `sudo gdebi google-chrome-stable_current_amd64.deb`
