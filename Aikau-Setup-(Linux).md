@@ -45,6 +45,7 @@ After performing these instructions you will be able to run the automated tests 
   * `cd aikau`
   * `npm install`
   * `mvn clean install jetty:run`
+  * Once Jetty has started, you should be able to open [http://localhost:8089/aikau/page/tp/ws/Index](http://localhost:8089/aikau/page/tp/ws/Index) in a browser
   
 ### Running the tests
 
