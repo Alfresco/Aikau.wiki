@@ -25,8 +25,7 @@ After performing these instructions you will be able to run the automated tests 
   * `echo "source ~/.nvm/nvm.sh" >> ~/.bashrc`
 * Close and reopen your terminal window
 * Install the latest stable node version and set it as default
-  * `nvm install stable`
-  * `nvm alias default stable`
+  * `nvm install v6.0.0`
 * Install grunt and selenium server
   * `npm install -g grunt-cli`
   * `npm install -g selenium-standalone`
