@@ -35,7 +35,7 @@ After performing these instructions you will be able to run the automated tests 
 * Move to the aikau project within the repository
   * `cd aikau`
 * Edit the `/aikau/src/test/resources/testApp/WEB-INF/config/web-application-config.xml` file
-  * Update the configuration for the `css.theme.handler` so that the `cmd` property has the value `C:\cygwin64\devel\Aikau\aikau\node_modules\.bin\lessc.cmd -`
+  * Update the configuration for the `css.theme.handler` so that the `cmd` property has the value `C:\\cygwin64\\devel\\Aikau\\aikau\\node_modules\\.bin\\lessc.cmd -`
 * Install dependencies and start the test server
   * `npm install`
   * `mvn clean install jetty:run`
