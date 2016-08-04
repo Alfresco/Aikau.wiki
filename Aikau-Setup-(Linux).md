@@ -1,11 +1,12 @@
 ### Operating System
 These instructions have been run successfully on the following operating systems:
 
-* Linux Mint 17.1 Cinnamon (Ubuntu-based)
+* Linux Mint 18 Cinnamon (Ubuntu-based) - watch [demo video](https://www.youtube.com/watch?v=KSsHfXwfIII)
 
 ### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
 
+* Open a new terminal window
 * Install Java
   * `sudo apt-get install -y openjdk-8-jdk`
   * `echo "export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64" >> ~/.bashrc`
