@@ -1,7 +1,7 @@
 ### Operating System
 These instructions have been run successfully on the following operating systems:
 
-* Windows 8.1 Professional
+* Windows 10
 
 ### Initial setup
 After performing these instructions you will be able to run the automated tests locally:
