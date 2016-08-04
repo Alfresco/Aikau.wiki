@@ -8,7 +8,7 @@ After performing these instructions you will be able to run the automated tests 
 
 * Install [Chrome](https://www.google.com/intl/en/chrome/browser/desktop/index.html)
 * Download a git client (e.g. [SourceTree](http://www.sourcetreeapp.com)) (or just [Git for Windows](http://git-scm.com/download/win))
-* Install [Node.js](http://nodejs.org/download)
+* Install [Node v6.0.0](https://nodejs.org/download/release/v6.0.0/)
 * Install [Cygwin](http://cygwin.com/install.html) if necessary (make sure you include the `openssh` package when installing)
   * You will not need this if you downloaded Git for Windows, as you can use Git Bash instead
   * Other linux emulators may also work, but the vagrant testing will not succeed if only using the command prompt
@@ -34,6 +34,8 @@ After performing these instructions you will be able to run the automated tests 
   * `git checkout develop`
 * Move to the aikau project within the repository
   * `cd aikau`
+* Edit the `/aikau/src/test/resources/testApp/WEB-INF/config/web-application-config.xml` file
+  * Update the configuration for the `css.theme.handler` so that the `cmd` property has the value `C:\cygwin64\devel\Aikau\aikau\node_modules\.bin\lessc.cmd -`
 * Install dependencies and start the test server
   * `npm install`
   * `mvn clean install jetty:run`
